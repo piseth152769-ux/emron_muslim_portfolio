@@ -50,14 +50,16 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 header{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:50;width:min(1100px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;border-radius:50px}
 .brand{font-weight:800;font-size:1.15rem;white-space:nowrap}
 .brand span{color:var(--accent)}
-nav{position:relative;display:flex;gap:2px}
-nav a{padding:6px 12px 12px;font-size:.92rem;font-weight:500;color:var(--muted);transition:color .25s;white-space:nowrap}
-nav a:hover,nav a.active{color:var(--text)}
+nav{position:relative;display:flex;gap:2px;padding:4px 4px 12px;border-radius:50px;background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(14px) saturate(180%);-webkit-backdrop-filter:blur(14px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 18px rgba(20,80,170,.12)}
+nav a{padding:6px 14px;border-radius:40px;border:1px solid transparent;font-size:.92rem;font-weight:500;color:var(--muted);transition:color .25s;white-space:nowrap}
+nav a:hover{color:var(--text);background:rgba(255,255,255,.25)}
+nav a.active{color:var(--text);background:rgba(255,255,255,.65);border-color:var(--glass-line);box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(20,80,170,.16)}
+[data-theme="dark"] nav a.active{background:rgba(255,255,255,.16)}
 nav a::after{content:"";position:absolute;bottom:6px;height:2px;width:0}
 nav a{position:relative}
 nav a::after{left:50%;transform:translateX(-50%);background:var(--accent);border-radius:2px;transition:width .3s}
-nav a:hover::after{width:40%}
-#navdot{position:absolute;left:0;bottom:0;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px 3px var(--accent2);pointer-events:none;z-index:5}
+
+#navdot{position:absolute;left:0;bottom:3px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px 3px var(--accent2);pointer-events:none;z-index:5}
 .trail{position:fixed;width:6px;height:6px;border-radius:50%;background:var(--accent2);pointer-events:none;z-index:70;animation:fade .45s forwards}
 @keyframes fade{to{opacity:0;transform:scale(.2)}}
 #theme{width:36px;height:36px;border-radius:50%;flex:none;font-size:1.05rem}
@@ -99,18 +101,40 @@ h2::after{content:"";display:block;width:0;height:4px;border-radius:4px;backgrou
 .btn.primary{background:linear-gradient(135deg,rgba(10,132,255,.92),rgba(90,180,255,.82));color:#fff}
 
 /* ========== 7. PHONE SCREENS ========== */
-.phones{display:grid;grid-template-columns:repeat(3,minmax(0,250px));justify-content:center;gap:38px 30px}
-.phone{padding:10px;border-radius:40px;transition:transform .35s}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:fit-content;max-width:100%;margin:0 auto 34px;padding:6px;border-radius:50px}
+.tabs button{padding:9px 18px;border-radius:40px;font-weight:600;font-size:.92rem;color:var(--muted);border:1px solid transparent;transition:background .25s,color .25s,transform .15s}
+.tabs button:hover{color:var(--text);background:rgba(255,255,255,.25)}
+.tabs button:active{transform:scale(.95)}
+.tabs button.on{color:var(--text);background:rgba(255,255,255,.65);border-color:var(--glass-line);box-shadow:inset 0 1px 0 #fff,0 4px 12px rgba(20,80,170,.16)}
+[data-theme="dark"] .tabs button.on{background:rgba(255,255,255,.16)}
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 22px}
+.phone{padding:10px;border-radius:40px;transition:transform .35s,opacity .4s}
 .phone:hover{transform:translateY(-10px) rotate(-1.5deg)}
+.phone.hide{display:none}
 .screen{position:relative;aspect-ratio:9/16;border-radius:31px;overflow:hidden;background:linear-gradient(160deg,#0a84ff,#0b1730 75%);color:#fff;cursor:pointer}
 .screen::before{content:"";position:absolute;z-index:3;top:9px;left:50%;translate:-50% 0;width:34%;height:19px;border-radius:20px;background:#05080f}
 .screen video{width:100%;height:100%;object-fit:cover;display:block}
 .empty,.play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:14px;pointer-events:none}
 .empty b{font-size:2.4rem}
-.empty small{opacity:.75}
-.play span{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.25);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.6)}
-.screen.playing .play,.screen.ready .empty,.screen:not(.ready) .play{display:none}
-.caption{text-align:center;font-weight:600;padding:10px 4px 2px}
+.empty small{opacity:.75;word-break:break-all;font-size:.75rem}
+.play span{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.25);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.6);transition:transform .25s}
+.screen:hover .play span{transform:scale(1.15)}
+.screen.ready .empty,.screen:not(.ready) .play{display:none}
+.tag{position:absolute;z-index:3;left:10px;bottom:10px;padding:4px 10px;border-radius:20px;font-size:.7rem;font-weight:600;background:rgba(255,255,255,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.4)}
+.caption{text-align:center;font-weight:600;padding:10px 4px 2px;font-size:.92rem}
+
+/* fullscreen video player */
+#viewer{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:rgba(6,14,32,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+#viewer.open{opacity:1;visibility:visible}
+#viewer .box{position:relative;height:min(92vh,92svh);max-width:96vw;aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:scale(.85);transition:transform .4s cubic-bezier(.2,1.3,.4,1)}
+#viewer.open .box{transform:scale(1)}
+#viewer video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.vbtn{position:absolute;top:14px;z-index:5;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .2s,background .2s}
+.vbtn:hover{transform:scale(1.1);background:rgba(255,255,255,.35)}
+.vbtn svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#vclose{right:14px}
+#vfull{right:66px}
+#vtitle{position:absolute;left:16px;right:130px;top:20px;z-index:5;color:#fff;font-weight:600;font-size:.9rem;text-shadow:0 2px 8px rgba(0,0,0,.7);pointer-events:none}
 
 /* ========== 8. EXPERIENCE, SKILLS, CONTACT ========== */
 .timeline{position:relative;padding-left:34px;display:grid;gap:34px}
@@ -146,23 +170,39 @@ footer{text-align:center;color:var(--muted);padding:80px 20px 100px;font-size:.8
 .js .reveal.right{translate:70px 0}
 .js .reveal.show{opacity:1;translate:0 0;scale:1;filter:blur(0);clip-path:inset(-60px round 0)}
 
-/* ========== 10. PHONE ========== */
+/* ========== 10. PHONE / TABLET (same look as desktop, scaled) ========== */
+@media(max-width:1000px){
+  .phones{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @media(max-width:800px){
-  header{flex-wrap:wrap;border-radius:24px;row-gap:0}
-  nav{order:3;width:100%;justify-content:space-between}
-  nav a{padding:6px 2px 14px;font-size:.76rem}
-  section{padding-top:130px}
-  #home{padding:130px 16px 0;justify-content:flex-start;text-align:center}
-  .giant{position:static;font-size:16vw}
-  .hello,.work{position:static}
-  .hello .actions{justify-content:center}
-  .person{order:3;height:min(125vw,620px);margin-top:14px}
-  .work{order:4;margin:-30px 0 30px;text-align:left}
-  .phones{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+  header{flex-wrap:wrap;border-radius:26px;row-gap:6px;padding:8px 10px}
+  .brand{font-size:1rem}
+  nav{order:3;width:100%;justify-content:space-between;padding:3px 3px 11px}
+  nav a{padding:5px 0;flex:1;text-align:center;font-size:clamp(.6rem,2.7vw,.8rem)}
+  section{padding:120px 16px 10px}
+  #home{padding:0}
+  .giant{top:36%;font-size:16.5vw}
+  .person{height:min(72svh,120vw)}
+  .hello{left:4vw;top:auto;bottom:5svh}
+  .hello p{font-size:3.6vw}
+  .hello h1{font-size:8.2vw}
+  .hello .actions{margin-top:10px;gap:6px;flex-direction:column;align-items:flex-start}
+  .hello .btn{padding:7px 14px;font-size:3vw}
+  .work{right:4vw;top:auto;bottom:5svh;padding:10px 12px;border-radius:16px}
+  .work h3{font-size:3.6vw}
+  .work ul{font-size:2.8vw;margin-top:4px;line-height:1.5}
+  .phones{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
   .phone{padding:6px;border-radius:26px}
   .screen{border-radius:21px}
-  .caption{font-size:.8rem}
+  .caption{font-size:.74rem}
+  .tabs{gap:2px;padding:4px}
+  .tabs button{padding:7px 11px;font-size:.78rem}
+  .stats{gap:10px}
+  .stats .card{padding:16px 6px}
   .social{gap:10px}
+  .card{padding:20px}
+  #viewer .box{height:100svh;max-width:100vw;border-radius:0;aspect-ratio:auto;width:100vw}
+  .contact,.actions{gap:10px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -249,6 +289,13 @@ footer{text-align:center;color:var(--muted);padding:80px 20px 100px;font-size:.8
 <section id="projects">
   <h2 class="reveal">Projects</h2>
   <p class="lead reveal">My videos. Tap a phone to play or pause.</p>
+  <div class="tabs glass" id="tabs" role="tablist">
+    <button class="on" data-cat="all">All</button>
+    <button data-cat="specs">Specs Video</button>
+    <button data-cat="funny">Funny Video</button>
+    <button data-cat="official">Official Video</button>
+    <button data-cat="review">Review Video</button>
+  </div>
   <div class="phones" id="phones"></div>
 </section>
 <!-- ===== SKILLS ===== -->
@@ -297,11 +344,20 @@ footer{text-align:center;color:var(--muted);padding:80px 20px 100px;font-size:.8
   </div>
   <div class="social">
     <a class="glass reveal" data-social="telegram" href="https://t.me/salim_6965"><svg viewBox="0 0 24 24"><path d="M21 4 3 11l6 2 2 6 3-4 5 4zM9 13l12-9-10 11"/></svg>Telegram<small></small></a>
-    <a class="glass reveal" data-social="tiktok" href="https://www.tiktok.com/hafnan4809"><svg viewBox="0 0 24 24"><path d="M14 3v12a4.5 4.5 0 1 1-4.5-4.5M14 3c.5 3 2.5 5 6 5"/></svg>TikTok<small></small></a>
+    <a class="glass reveal" data-social="tiktok" href="https://www.tiktok.com/@hafnan4809"><svg viewBox="0 0 24 24"><path d="M14 3v12a4.5 4.5 0 1 1-4.5-4.5M14 3c.5 3 2.5 5 6 5"/></svg>TikTok<small></small></a>
     <a class="glass reveal" data-social="instagram" href="https://www.instagram.com/saaliim4008"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>Instagram<small></small></a>
   </div>
 </section>
 </main>
+
+<div id="viewer" aria-hidden="true">
+  <div class="box">
+    <div id="vtitle"></div>
+    <button class="vbtn" id="vfull" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button class="vbtn" id="vclose" aria-label="Close video"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <video id="vplayer" controls playsinline></video>
+  </div>
+</div>
 
 <footer>© 2026 Emron Muslim. All rights reserved.</footer>
 
@@ -310,14 +366,22 @@ footer{text-align:center;color:var(--muted);padding:80px 20px 100px;font-size:.8
 // 1. Put your links between the quotes, for example 'https://t.me/yourname'
 const LINKS = { telegram:'', tiktok:'', instagram:'' };
 // 2. Put your video files in the same folder as this HTML file
+// cat: specs | funny | official | review   (the file name must match exactly)
 const VIDEOS = [
-  { file:'outfit review.mp4', title:'Marketing video outfit review' },
-  { file:'Funny content video project.Mp4', title:'Funny content x review new product video project' },
-  { file:'New product specs video.MP4', title:'New product specs video' },
-  { file:'Specs Video Clip.MP4', title:'Specs Video Clip' },
-  { file:'review video.MP4', title:'Product review video' },
-  { file:'Comparition product video.MP4', title:'Comparition product video' }
+  { file:'outfit review.mp4', title:'Marketing video outfit review', cat:'review' },
+  { file:'Funny content video project.Mp4', title:'Funny content x review new product video project', cat:'funny' },
+  { file:'New product specs video.MP4', title:'New product specs video', cat:'specs' },
+  { file:'Specs Video Clip.MP4', title:'Specs Video Clip', cat:'specs' },
+  { file:'review video.MP4', title:'Product review video', cat:'review' },
+  { file:'Comparition product video.MP4', title:'Comparition product video', cat:'specs' },
+  { file:'official video 1.mp4', title:'Official video 1', cat:'official' },
+  { file:'official video 2.mp4', title:'Official video 2', cat:'official' },
+  { file:'funny video 2.mp4', title:'Funny video 2', cat:'funny' },
+  { file:'specs video 3.mp4', title:'Specs video 3', cat:'specs' },
+  { file:'review video 2.mp4', title:'Review video 2', cat:'review' },
+  { file:'official video 3.mp4', title:'Official video 3', cat:'official' }
 ];
+const CATS = { specs:'Specs Video', funny:'Funny Video', official:'Official Video', review:'Review Video' };
 /* =================================== */
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -327,32 +391,55 @@ document.documentElement.classList.add('js');
 /* ===== SOCIAL LINKS ===== */
 $$('[data-social]').forEach(a => {
   const url = LINKS[a.dataset.social];
-  if (url){ a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+  a.target = '_blank'; a.rel = 'noopener';
+  if (url) a.href = url;
   else a.querySelector('small').textContent = '';
 });
 
 /* ===== PHONE SCREENS ===== */
-VIDEOS.forEach((v, i) => {
-  const card = document.createElement('div'); card.className = 'phone glass reveal';
-  card.innerHTML = `<div class="screen" role="button" tabindex="0"><video playsinline loop preload="metadata"></video>
-    <div class="empty"><b>▶</b><strong>Your video here</strong><small></small></div><div class="play"><span>▶</span></div></div><p class="caption"></p>`;
+const viewer = $('#viewer'), vplayer = $('#vplayer');
+function openVideo(v){
+  vplayer.src = v.file; $('#vtitle').textContent = v.title;
+  viewer.classList.add('open'); viewer.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  vplayer.play().catch(() => {});
+}
+function closeVideo(){
+  vplayer.pause(); vplayer.removeAttribute('src'); vplayer.load();
+  viewer.classList.remove('open'); viewer.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  if (document.fullscreenElement) document.exitFullscreen();
+}
+$('#vclose').onclick = closeVideo;
+viewer.addEventListener('click', e => { if (e.target === viewer) closeVideo(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && viewer.classList.contains('open')) closeVideo(); });
+$('#vfull').onclick = () => {
+  const box = viewer.querySelector('.box');
+  if (document.fullscreenElement) return document.exitFullscreen();
+  (box.requestFullscreen || box.webkitRequestFullscreen || (() => vplayer.webkitEnterFullscreen && vplayer.webkitEnterFullscreen())).call(box);
+};
+
+VIDEOS.forEach(v => {
+  const card = document.createElement('div'); card.className = 'phone glass reveal'; card.dataset.cat = v.cat;
+  card.innerHTML = `<div class="screen" role="button" tabindex="0"><video playsinline muted preload="metadata"></video>
+    <div class="empty"><b>▶</b><strong>Your video here</strong><small></small></div>
+    <div class="play"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span></div>
+    <span class="tag"></span></div><p class="caption"></p>`;
   const screen = card.querySelector('.screen'), video = card.querySelector('video');
   screen.setAttribute('aria-label', 'Play ' + v.title);
   card.querySelector('.caption').textContent = v.title;
+  card.querySelector('.tag').textContent = CATS[v.cat];
   card.querySelector('small').textContent = v.file;
   video.onloadedmetadata = () => screen.classList.add('ready');
-  video.onplay = () => screen.classList.add('playing');
-  video.onpause = () => screen.classList.remove('playing');
-  video.src = v.file;
-  const toggle = () => {
-    if (!screen.classList.contains('ready')) return;
-    if (!video.paused) return video.pause();
-    $$('.screen video').forEach(o => o.pause());
-    video.play();
-  };
-  screen.onclick = toggle;
-  screen.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); } };
+  video.src = encodeURI(v.file) + '#t=0.1';
+  const open = () => { if (screen.classList.contains('ready')) openVideo({ file:encodeURI(v.file), title:v.title }); };
+  screen.onclick = open;
+  screen.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(); } };
   $('#phones').appendChild(card);
+});
+$$('#tabs button').forEach(b => b.onclick = () => {
+  $$('#tabs button').forEach(x => x.classList.toggle('on', x === b));
+  $$('.phone').forEach(c => { const ok = b.dataset.cat === 'all' || c.dataset.cat === b.dataset.cat; c.classList.toggle('hide', !ok); if (ok) c.classList.add('show'); });
 });
 
 /* ===== LOADING SCREEN: pen flies in, letters burst out and form the word ===== */
@@ -433,7 +520,7 @@ function intro(){
   });
 
   /* 4. type the small line above, then open the website */
-  const line = 'WELCOME TO MY · 2026';
+  const line = 'WELCOME TO MY';
   [...line].forEach((_, i) => later(() => $('#kicker').textContent = line.slice(0, i+1), 1900 + i * 30));
   later(finish, 3600);
 }
